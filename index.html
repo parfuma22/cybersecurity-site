@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Кібербезпека — Захистіть свої дані</title>
+  <link href="style.css" rel="stylesheet" />
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Кібербезпека</h1>
+      <p class="lead">Захистіть свої дані та зменшіть ризики в мережі.</p>
+    </header>
+
+    <section>
+      <h2>Основні загрози</h2>
+      <ul>
+        <li>Фішинг</li>
+        <li>Віруси та шкідливе ПЗ</li>
+        <li>Слабкі паролі</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Форма для заповнення</h2>
+      <form id="contactForm" onsubmit="return handleSubmit(event)">
+        <label>Ім'я:</label>
+        <input type="text" id="name" required>
+
+        <label>Email:</label>
+        <input type="email" id="email" required>
+
+        <label>Повідомлення:</label>
+        <textarea id="message" required></textarea>
+
+        <button type="submit">Відправити</button>
+        <div id="formResult"></div>
+      </form>
+    </section>
+
+    <footer>
+      © <span id="year"></span> CyberGuard
+    </footer>
+  </div>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    function handleSubmit(e) {
+      e.preventDefault();
+      const name = document.getElementById('name').value;
+      const email = document.getElementById('email').value;
+      const msg = document.getElementById('message').value;
+      if (!name || !email || !msg) return;
+      document.getElementById('formResult').textContent = "Дякуємо! Запит надіслано.";
+      e.target.reset();
+    }
+  </script>
+</body>
+</html>
